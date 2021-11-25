@@ -31,12 +31,11 @@ Configuration keys common to all resources:
   * `loadleveler`:   !LoadLeveler cluster.
   * `lsf`:           LSF cluster.
   * `fork`:          SHELL.
-  * `cream`:         CREAM Compute Elements (CE).
   * `slurm`:         SLURM cluster.
-  * `slurm_res`:     [RES(Red Española de Supercomputación)][RES] resources. 
-  * `rocci`:         [EGI Federated Cloud][EGI] resources.
+  * `slurm_res`:     [RES(Red Española de Supercomputación)][RES] resources.
 
 ### Keys for HPC resources
+
 * `queue`:             Queue available on the resource. If there are several queues, you have to use a "," as follows "queue  = short,medium,long".
 * `max_jobs_in_queue`: Max number of jobs in the queue.
 * `max_jobs_running`:  Max number of running jobs in the queue.
@@ -91,4 +90,3 @@ max_jobs_in_queue = 40
 ```
 
 [RES]: http://www.bsc.es/marenostrum-support-services/res
-[EGI]: https://www.egi.eu/federation/egi-federated-cloud/

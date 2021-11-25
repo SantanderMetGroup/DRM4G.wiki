@@ -8,7 +8,7 @@ To check if you have this tool installed just open a terminal and execute `which
 If you have it installed you'll see something like this:
 
 ```shell
-#!sh
+  
 $ which pip
 /usr/bin/pip
 ```
@@ -27,14 +27,14 @@ Sometimes you will want to specify a certain directory in which to install ''DRM
 The installation command would have to be:
 
 ```shell
-#!sh
+  
 $ pip install drm4g --install-option="--prefix=/your/path" -v
 ```
 
 or
 
 ```shell
-#!sh
+  
 $ pip install drm4g --install-option="--home=/your/path" -v
 ```
 
@@ -55,7 +55,7 @@ First and foremost you would have to make sure you have installed the necessary 
 For Ubuntu or Debian:
 ```shell
 
-#!sh
+  
 sudo apt-get install python-paramiko
 sudo apt-get install python-docopt
 ```
@@ -63,7 +63,7 @@ sudo apt-get install python-docopt
 For Centos or !RedHat:
 ```shell
 
-#!sh
+
 sudo yum install python-paramiko
 sudo yum install python-docopt
 ```
