@@ -1,4 +1,4 @@
-# Available commands
+# DRM4G CLI
 
 `drm4g` is DRM4G's Command Line Interface (CLI) for administrating both computing resources and jobs. Type the `--help` option to obtain information about all commands:
 

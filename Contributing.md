@@ -56,13 +56,13 @@ git remote add github https://github.com/SantanderMetGroup/DRM4G.git #just do ru
 git pull github devel
 ```
 
-If there have been any changes, but there are no conflicts, you can just ''push'' your changes into your remote repository.
+If there have been any changes, but there are no conflicts, you can just push your changes into your remote repository.
 
 ```shell
 git push origin devel
 ```
 
-In the case that there are conflicts, resolve them and commit the changes, after do the ''push'' to update your remote repository.
+In the case that there are conflicts, resolve them and commit the changes, after do the push to update your remote repository.
 
 After, you just have to go to your repository's web page and click on the ```New pull request``` button.
 
@@ -150,7 +150,7 @@ git commit -v
 
 * This will choose all of the changes made in the branch over the ones in the ```master``` branch, so only use this if you're completely sure of what you're doing.
 
-## Getting ready for a release
+## Publishing a release
 
 Once all the new changes for the next release have been added to the ```devel``` branch and it is at a stable point, it's time to publish a new release.
 
@@ -178,7 +178,7 @@ git push origin master --tags
 * When performing the commit, the commit message will include all the previous commits made, but at the beginning a detailed message describing what is being added should be included.
 * Squashing all the commits when doing the merge, will ensure that every commit in the master is a stable version and will make the log history cleaner, allowing us to easily see the changes made between commits.
 
-Updating the ```devel``` will be a bit different.  If it is ever needed to rollback to a previous version, its commit has to be accessible. So merges to the ```devel``` branch ''won't be squashed''.
+Updating the ```devel``` will be a bit different.  If it is ever needed to rollback to a previous version, its commit has to be accessible. So merges to the ```devel``` branch won't be squashed.
 
 ```shell
 git checkout devel
@@ -192,8 +192,6 @@ Aferwards you can just delete the ```release branch```
 git branch -d drm4g-X.X.X
 ```
 
-## Publishing a release
-
 After having updated the main branch, it's time to publish the release. In order to do so, first we have to create the wheel and dist pip packages and then upload them to pypi (you'll need to have an account with access to the groups ​PyPI page).
 
 ```bash
@@ -205,15 +203,15 @@ twine upload dist/*
 
 For the administrator of the DRM4G's !GitHub repository:
 
-When you see that there's a new pull request, either because you saw it on the projects page or because you received a message in your mail informing you about it, you can click on the ```''Pull requests''``` button.
+When you see that there's a new pull request, either because you saw it on the projects page or because you received a message in your mail informing you about it, you can click on the ```Pull requests``` button.
 
 ![View Pull Request Button](resources/images/view_pull_requests_button.png)
 
-* If you agree with the changes made, and there are no conflicts, you can just click on the ```''Merge pull request''``` button. You'll automatically see a commit message that will look something like this: "Merge pull request #X from <contributor>/<branch_name>"
+* If you agree with the changes made, and there are no conflicts, you can just click on the ```Merge pull request``` button. You'll automatically see a commit message that will look something like this: "Merge pull request #X from \<contributor\>/\<branch_name\>"
 * Below that, you can write an "optional extended description".
 * When running `git log` from the command line, you'll just see both lines shown as the commit message.
-* When done just click on the ```''Confirm merge''``` button to finish.
-* If don't agree or there are conflicts, you can click right next to the "Merge pull request" button, where it says ```''command line instructions''``` to perform a manual merge.
+* When done just click on the ```Confirm merge``` button to finish.
+* If don't agree or there are conflicts, you can click right next to the "Merge pull request" button, where it says ```command line instructions``` to perform a manual merge.
 * Just follow the instructions shown there.
 * Optionally, you could also try to solve the conflicts wiht the web editor, but this isn't recommended since you can't test what you're changing, unless the conflict is in a comment or a text message, not in the code.
 
