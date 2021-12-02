@@ -37,7 +37,7 @@ The best way to understand how DRM4G works is following the [quickstart guide](J
 * [Resource Configuration](Resources)
 * [Job Description](JobDescription)
 * [DRM4G CLI](DRM4Gcli)
-* [DRM4G API](PythonAPI)
+* [DRM4G Python API](PythonAPI)
 * [FAQ and common mistakes](FAQ)
 * [Video from presentation given by C. Blanco at HPCKP'15][Video]
 
