@@ -30,19 +30,19 @@ Infrastructure layer consists of the following components :
 
 ## Getting started
 
-The best way to understand how DRM4G works is following the [quickstart guide](JobfromScratch.md). 
+The best way to understand how DRM4G works is following the [quickstart guide](JobfromScratch). 
 
-* [Installation](Installation.md)
-* [Tutorial](tutorial.md)
-* [Resource Configuration](Resources.md)
-* [Job Description](JobDescription.md)
-* [DRM4G CLI](DRM4Gcli.md)
-* [DRM4G API](PythonAPI.md)
-* [FAQ and common mistakes](FAQ.md)
+* [Installation](Installation)
+* [Tutorial](Tutorial)
+* [Resource Configuration](Resources)
+* [Job Description](JobDescription)
+* [DRM4G CLI](DRM4Gcli)
+* [DRM4G API](PythonAPI)
+* [FAQ and common mistakes](FAQ)
 * [Video from presentation given by C. Blanco at HPCKP'15][Video]
 
 ## Contributing
-To make it easier and more accessible for anyone to play around with the DRM4G we have documented [how to contribute](Contributing.md) to this project.
+To make it easier and more accessible for anyone to play around with the DRM4G we have documented [how to contribute](Contributing) to this project.
 
 
 
