@@ -1,0 +1,777 @@
+{{{#!comment
+Maybe I could use [[graphviz]] to draw the Use Cases
+}}}
+
+= DRM4G Use Cases =
+
+[[TOC(heading=DRM4G Use Cases)]]
+
+== Implemented features ==
+{{{#!th colspan=2 align=justify
+'''Use case''': [=#Creatingcloudcredentials Creating  cloud credentials]
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+Creates the proxy certificate that will be used to access the Federated Cloud's services
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+- The DRM4G must be running on a terminal
+- The user must have edited correctly the configuration file
+- The user must have a valid grid certificate
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user executes the command `drm4g id <resource_name> init`
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+- A proxy valid for 7 days will have been generated
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. The user uses the option `--lifetime` to create an identity for a specific period of time
+}}}
+
+
+
+
+
+[[br]]
+
+
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': [=#CreatingVMs Creating VMs]
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+An active and accessible Virtual Machine (VM) will be created. It will be considered a ''host'' to whom the user can submit jobs to have executed
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+- The DRM4G must be running on a terminal
+- The user must have edited correctly the configuration file
+{{{#!comment
+- The user must have already created the proxy credentials
+}}}
+* The user must have already [#Creatingcloudcredentials created his x509 certificate proxy]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user executes the command `drm4g resource create`
+1. The program will read the configuration file
+1. For every resource defined to create VMs, it will create as many VMs as nodes were specified
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+- As many VMs as nodes specified in the configuration file will have been created
+- The VM's public IP direction will be shown
+- Submitted jobs will also be sent to the VM
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. If for some reason there's a problem creating a VM, an error message is displayed
+2. The program will continue creating the rest of the specified VMs
+}}}
+
+
+
+
+
+[[br]]
+
+
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': Adding VMs
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+Adds more VMs to those previously created
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* User must have previously [#CreatingVMs created VMs]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user executes the command `drm4g resource create`
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+{{{#!comment
+- The same number of VMs will have been created as nodes specified in the configuration files.
+}}}
+- As many VMs as nodes specified in the configuration file will have been added
+- The VM's public IP direction will be shown
+- Submitted jobs will also be sent to the VM
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. If for some reason there's a problem creating a VM, an error message is displayed
+2. The program will continue creating the rest of the specified VMs
+}}}
+
+
+
+
+
+[[br]]
+
+
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': Listing VMs
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+A list of all the accessible VMs will be displayed
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* User must have previously [#CreatingVMs created VMs]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. User runs the commands `drm4g host list`
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* A list with information from every host will be shown, including from all of the active VMs created
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+
+}}}
+
+
+
+
+
+[[br]]
+
+
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': Listing resources
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+A list with every defined resource will be displayed.
+That includes the ones defined by the user and the ones created by the program for every VM created
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* The DRM4G must be running on a terminal
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user runs the command `drm4g resource list --all`
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* A list with information from every resource will be displayed
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. If there aren't any defined resources, none will appear
+}}}
+
+
+
+
+
+
+[[br]]
+
+
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': Sending jobs
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+Jobs will be sent to all available hosts to be executed
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* The DRM4G must be running on a terminal
+* The user must have edited correctly the configuration file
+* The user must have edited correctly a job template
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user runs the command `drm4g job submit path/to/job/template.job`
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* The job is executed by one of the available host. This includes those defined in the configuration file with the purpose of executing jobs and VMs that may have been previously created
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. The user uses the option `--ntasks` to determine how many times he wants to have the same job executed
+1. The user uses the option `--dep` to define the job dependency list of the job
+}}}
+
+
+
+
+
+
+[[br]]
+
+
+
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': Destroying all VMs
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+Regardless whether they are being used o not, every VM created by the DRM4G will be destroyed
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* The user must have previously [#CreatingVMs created VMs]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user runs the command `drm4g resource destroy`
+1. The program will eliminate all created VMs one by one
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* There won't be any VM left
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. If for some reason there's a problem destroying a VM, an error message is displayed
+2. The program will continue destroying the rest of the VMs
+}}}
+
+
+
+
+
+[[br]]
+
+
+== Forthcoming features ==
+
+{{{#!th colspan=2 align=justify
+'''Use case''': [=#ListingVMswithIDs Listing VMs with IDs]
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+When running the command `drm4g resource list --all`, the program will detect if the resource it's listing is a VM and list its ''ID''
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* The user must have previously [#CreatingVMs created VMs]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user runs the command `drm4g resource list --all`
+2. If the program detects that the resource it's listing is a VM, it will add to the rest of its information it displays its ''VM ID''.
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* A list with information from every resource will be displayed
+* VMs' information will display its ID
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+
+}}}
+
+
+
+
+
+
+[[br]]
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': [=#CreatingVMsdynamically Creating VMs dynamically]
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+The user will indicate in the "__resources.conf__" with the configuration keys "'''''max_nodes'''''" and "'''''min_nodes'''''" how many VMs he wants created
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* There must be a resource in the configuration defined with the purpose for the creation of VMs
+* The user must have already [#Creatingcloudcredentials created his x509 certificate proxy]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The program checks how may VMs are already available
+ a. If the total number of created VMs is the same as "'''''min_nodes'''''" it does nothing
+ a. If the total number of created VMs is less than "'''''min_nodes'''''" it creates as many VMs necessary to reach "'''''min_nodes'''''"
+1. After "'''''min_nodes'''''" VMs have been created, if there are still a certain number of jobs in a ''pending'' state for a hard-coded period of time, an additional VM will be created
+ a. This will go on for every cycle until either the number of VMs has reached "'''''max_nodes'''''" or until the number of ''pending'' jobs goes below the aforementioned limit
+1. If the number of ''pending'' jobs is below the aforementioned limit but the amount of time they have been ''pending'' is larger than several times the aforementioned limit, an additional VM will be created as long as the number of created VMs is smaller than "'''''max_nodes'''''"
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* As long as the billing hasn't reached it's limit, there will always be a VM available for use
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. If the user hasn't specified "'''''max_nodes'''''" or "'''''min_nodes'''''"
+ a. "'''''min_nodes'''''" will be given a value of zero
+ a. "'''''max_nodes'''''" won't be given a limit
+1. If only "'''''min_nodes'''''" has been specified, "'''''max_nodes'''''" will be given the same value
+1. If only "'''''max_nodes'''''" has been specified, "'''''min_nodes'''''" will be given a value of zero
+}}}
+
+
+
+[[br]]
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': [=#DestroyingVMsdynamically Destroying VMs dynamically]
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+The DRM4G will check if certain parameters have been met and then will proceed to destroy the VMs
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+DRM4G
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* There must be a resource in the configuration defined with the purpose for the creation of VMs
+* The user must have already [#Creatingcloudcredentials created his x509 certificate proxy]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. For each VM, the DRM4G will check how many jobs it's currently running
+1. If there aren't any jobs, the VM will be given an '''''idle''''' state
+ a. It will remain in this state until it's assigned a job
+1. If a VM stays '''''idle''''' for a certain amount of time, it will be destroyed
+ a. If a VM has been marked to be destroyed but the user has already been charged for it, it won't be destroyed until the time it has been hired for has passed
+ a. If a VM has been marked to be destroyed but a job is assigned to it, it will be given a second chance, but the the second time it gets marked it will be destroyed
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* The VMs will be correctly destroyed until the number of available VMs reaches "'''''min_nodes'''''"
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. If the user has run out of money, all VMs will be destroyed
+ a. It will wait for the last paid hour to pass before destroying the VM
+}}}
+
+
+
+
+
+
+[[br]]
+
+
+
+
+
+{{{#!comment
+
+{{{#!th colspan=2 align=justify
+'''Use case''': [=#CreatingVMsdynamically Creating VMs dynamically]
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+In the case that a user wants to create a certain number of instances with one specific configuration, instead of having to modify his configuration file, the user can determine with a command how many instances he wants to create and which specific resource configuration to use from the ones he has defined in the configuration file
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* There must be a resource in the configuration defined with the purpose for the creation of VMs
+* The user must have already [#Creatingcloudcredentials created his x509 certificate proxy]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user runs the command `drm4g resource <resource_name>  create`
+ a. `<resource_name>` has to be the same as the section name in the configuration file
+1. The DRM4G will use the configuration defined in the section `resource name` to create as many VM as that resource has specified
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* Even if there may be other resources defined with the purpose of creating VMs, only the ones specified for the resource `resource_name` will have been created
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+1. The user uses the option `--instances` to determine how many VMs should be created with the specified configuration
+ a. This will overwrite the value specified in the configuration file
+}}}
+
+
+
+
+
+[[br]]
+
+
+
+
+
+{{{#!th colspan=2 align=justify
+'''Use case''': [=#DestroyingVMsbyID Destroying VMs by ID]
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+Instead of destroying all of the previously created VMs, the user can specify a list of VMs to destroy by passing their IDs to a command
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* The user must have previously [#CreatingVMs created VMs]
+* The user must [#ListingVMswithIDs list all resources] to get the VMs ID
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user runs the command `drm4g resource  destroy --id <vm_id>`
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* The VM with a matching ID will have been destroyed
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+
+}}}
+
+
+
+
+
+
+[[br]]
+
+
+{{{#!comment
+{{{#!th colspan=2 align=justify
+'''Use case''': [=#CheckVMinformationbyID Check VM information by ID]
+}}}
+|----------------
+{{{#!td
+'''Description'''
+}}}
+{{{#!td
+The user can get information of a specific resource. In case it is a VM he can check how much money he has spent, the VM's ip address
+}}}
+|----------------
+{{{#!td
+'''Primary Actor'''
+}}}
+{{{#!td
+User
+}}}
+|----------------
+{{{#!td
+'''Preconditions'''
+}}}
+{{{#!td
+* The user must have previously [#CreatingVMs created VMs]
+}}}
+|----------------
+{{{#!td
+'''Basic Flow'''
+}}}
+{{{#!td
+1. The user runs the command `drm4g resource <resource_name>`
+}}}
+|----------------
+{{{#!td
+'''Postconditions'''
+}}}
+{{{#!td
+* The VM with a matching resource name will have its information displayed
+ * its billing (how much money he has spent)
+ * its ip address
+ * its currently running jobs
+}}}
+|----------------
+{{{#!td
+'''Alternate Flow'''
+}}}
+{{{#!td
+
+}}}
+}}}
