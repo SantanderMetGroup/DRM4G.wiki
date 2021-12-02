@@ -1,8 +1,9 @@
 # How to manage a job from start to end
 
-If the directory **DRM4G_DIR** (`~/.drm4g` by default) does not exist, `drm4g` will create one with for its local configuration
 
-1. Start up DRM4G:
+Start up DRM4G
+
+*If the directory **DRM4G_DIR** (`~/.drm4g` by default) does not exist, `drm4g` will create one with for its local configuration*
 
 ```shell
 [user@mycomputer~]$ drm4g start
@@ -15,7 +16,7 @@ Starting ssh-agent ...
  OK
 ```
 
-2. Show information about all available resources and their host:
+Show information about all available resources and their host:
 
 ```shell
 [user@mycomputer~]$ drm4g resource list
@@ -34,21 +35,21 @@ QUEUENAME      JOBS(R/T) WALLT CPUT  MAXR  MAXQ
 default              0/0 0     0     1     1               
 ```
 
-3. Create a job template:
+Create a job template:
 
 ```shell
 [user@mycomputer~]$ echo "EXECUTABLE=/bin/date" > date.job
 
 ```
 
-4. Submit the job:
+Submit the job:
 
 ```shell
 [user@mycomputer~]$ drm4g job submit date.job
 ID: 0
 ```
 
-5. Check the evolution of the job:
+Check the evolution of the job:
 
 ```shell
 [user@mycomputer~]$ drm4g job list 0
@@ -57,7 +58,7 @@ JID DM   EM   START    END      EXEC    XFER    EXIT NAME            HOST
 ```
 
 If you execute successive `drm4g job list 0`, you will see the different states of this job:
-{{{
+```shell
 0   pend ---- 19:39:09 --:--:-- 0:00:00 0:00:00 --   date.job        --                                            
 0   prol ---- 19:39:09 --:--:-- 0:00:00 0:00:00 --   date.job        --                                                            
 0   wrap pend 19:39:09 --:--:-- 0:00:00 0:00:00 --   date.job localhost/fork                                                                         
@@ -73,7 +74,7 @@ If you execute successive `drm4g job list 0`, you will see the different states 
  * `epil`:The job is finalizing.
  * `done`:The job has finished.
 
-6. Results are standard output (stdout) and standard error (stderr), both files will be in the same directory as the job template:
+Results are standard output (stdout) and standard error (stderr), both files will be in the same directory as the job template:
 
 ```shell
 [user@mycomputer~]$ cat stdout.0
