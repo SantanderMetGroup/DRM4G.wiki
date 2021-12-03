@@ -23,7 +23,7 @@ Configuration keys common to all resources:
 * `private_key`:     Path to the identity file needed to log on to the front-end
 * `public key`:      Path to the public identity file needed to log on to the front-end.
   * ```OPTIONAL```: by default the '''private_key''''s value will be taken, to which '''.pub''' will be added)
-* `scratch`:         Directory used to store temporary files for jobs during their execution, by default, it is `$HOME/.drm4g/jobs`
+* `scratch`:         Directory used to store temporary files for jobs during their execution, by default, it is `$HOME/.drm4g/jobs`. When the communicator used is ssh, this key is **mandatory**, unless the $HOME folder name is exactly the same in the submitting machine and in the remote resource.
 * `local_scratch`:   Job's working directory on the worker nodes, by default, it is `$HOME/.wrf4g/jobs`.
 * `lrms` or Local Resource Management System :
   * `pbs`:           TORQUE/PBS cluster.
