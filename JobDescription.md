@@ -24,7 +24,7 @@ This section will explain how to create a template with which to configure DRM4G
 
 ### Examples
 
-* How to define a template to execute an R script:
+* How to define and submit a template named template.job to execute an R script:
 
 ```shell
 NAME = My_R_script
@@ -34,6 +34,13 @@ STDERR_FILE = stderr_file.${JOB_ID}
 INPUT_FILES = example.r
 OUTPUT_FILES = output.data
 ```
+In order to submit the job we have to use the drm4g job submit command:
+
+`drm4g job submit Template.job`
+
+If we want to submit an array job we have to use the `--ntasks` indicating the number of tasks to run:
+
+`drm4g job submit --ntasks 2 task.job`
 
 * How to define a template to execute a Python script:
 
