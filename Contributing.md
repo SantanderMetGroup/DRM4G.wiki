@@ -20,9 +20,7 @@ To continue, you'll need to setup a local repository where you'll be changing th
 
 ![clone button](resources/images/clone_button.png)
 
-In Linux operating systems:
-
-* Open a terminal on the folder in which you wish your local copy of the repository to be stored (it's recommended to use an empty folder) and run the following commands:
+Open a terminal on the directory in which you wish your local copy of the repository to be stored (it's recommended to use an empty folder) and run the following commands:
 
 ```shell
 git clone <your_repository_url> #your fork repository URL in GitHub
@@ -32,8 +30,8 @@ git checkout devel              #change your local working copy to the developme
 
 To be consistent with our GitFlow, all you'll be able to do is create `feature or bugfix branches`, and you'll have to follow our naming conventions to do so.
 
-* The default branch is `devel`, and this is done intentionally, since the `main` will only be updated when a new release is [ready for publication](#publishing). This means that all pull requests to the `main` branch are not allowed and they'll rejected by default.
-* The naming convention will just be to create branches in lower case letters separated by underscores (`_`) that describe what you're trying to accomplish with the branch.
+The default branch is `devel`, and this is done intentionally, since the `main` will only be updated when a new release is [ready for publication](#publishing-a-release). This means that all pull requests to the `main` branch are not allowed and they'll rejected by default.
+The naming convention will just be to create branches in lower case letters separated by underscores (`_`) that describe what you're trying to accomplish with the branch.
 
 ### Commiting changes {#commiting}
 
@@ -45,9 +43,9 @@ git commit -m "Description of the changes you've made"
 git push origin devel
 ```
 
-From here you'll have to create a **[pull request](#pullrequest)**.
+From here you'll have to create a **[pull request](#creating-a-pull-request)**.
 
-### Creating a Pull Request {#pullrequest}
+### Creating a Pull Request
 
 As time passes, chances are that the main DRM4G repository has had other contributors merge changes into it, so you should first update your local repository and check that there are no conflicts.
 
@@ -129,7 +127,7 @@ As an exception to the normal flow of the development, in the cases when an impo
 * The version number would only have to bump up by one the `PATCH` version.
 * All of the files would have to have their version numbers modified.
 
-After the hotfix has been implemented and tested, you'd have to follow the instructions [to prepare for a new release](#publishing), except considering the `hotfix branch` as the `release branch`.
+After the hotfix has been implemented and tested, you'd have to follow the instructions [to prepare for a new release](#publishing-a-release), except considering the `hotfix branch` as the `release branch`.
 
 That means that a new release branch shouldn't be created. But this branch would have to be merged back into the `main` and the `devel` branch.
 
@@ -153,7 +151,7 @@ If you get a merge conflict when for example merging a release branch (`drm4g-X.
 
 This will choose all of the changes made in the branch over the ones in the `main` branch, so only use this if you're completely sure of what you're doing.
 
-## Publishing a release {#publishing}
+## Publishing a release
 
 Once all the new changes for the next release have been added to the `devel` branch and it is at a stable point, it's time to publish a new release.
 
@@ -197,7 +195,7 @@ git branch -d drm4g-X.X.X
 
 After having updated the main branch, it's time to publish the release. In order to do so, first we have to create the wheel and dist pip packages and then upload them to pypi (you'll need to have an account with access to the groups ​PyPI page).
 
-```bash
+```shell
 python setup.py sdist
 twine upload dist/*
 ```
