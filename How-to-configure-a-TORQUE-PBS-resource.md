@@ -1,4 +1,4 @@
-# How to configure a TORQUE/PBS resource
+<!--- # How to configure a TORQUE/PBS resource --->
 
 In order to configure a TORQUE/PBS cluster accessed through ssh protocol, you should follow the next steps:
 
