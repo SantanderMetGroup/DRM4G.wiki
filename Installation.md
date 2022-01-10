@@ -1,14 +1,12 @@
 <!--- # DRM4G Installation --->
 There are several ways to install the **DRM4G**.
 
-
 ## With pip 
 The recommended way to install the ''DRM4G'' is by using the command `pip install drm4g`.
 To check if you have this tool installed just open a terminal and execute `which pip`.
 If you have it installed you'll see something like this:
 
 ```shell
-  
 $ which pip
 /usr/bin/pip
 ```
@@ -27,14 +25,12 @@ Sometimes you will want to specify a certain directory in which to install ''DRM
 The installation command would have to be:
 
 ```shell
-  
 $ pip install drm4g --install-option="--prefix=/your/path" -v
 ```
 
 or
 
 ```shell
-  
 $ pip install drm4g --install-option="--home=/your/path" -v
 ```
 
@@ -54,16 +50,12 @@ First and foremost you would have to make sure you have installed the necessary 
 
 For Ubuntu or Debian:
 ```shell
-
-  
 sudo apt-get install python-paramiko
 sudo apt-get install python-docopt
 ```
 
 For Centos or !RedHat:
 ```shell
-
-
 sudo yum install python-paramiko
 sudo yum install python-docopt
 ```
@@ -96,7 +88,7 @@ There are other considerations to have in mind, but they are the same as the one
 
 ## Verifying the installation
 
-To check if the ```DRM4G``` has been successfully installed you can run the following commands:
+To check if the `DRM4G` has been successfully installed you can run the following commands:
 
 * `which drm4g`
   * If it returns something, it means it has been installed
