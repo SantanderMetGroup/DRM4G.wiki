@@ -1,4 +1,4 @@
-# Job Description
+<!--- # Job Description --->
 
 This section will explain how to create a template with which to configure DRM4G's jobs.
 
