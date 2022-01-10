@@ -1,4 +1,4 @@
-# FAQ and Common Errors
+<!--- # FAQ and Common Errors --->
 
 ## Frequently Asked Questions
 
