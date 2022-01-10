@@ -1,4 +1,4 @@
-# Contributing for users
+<!--- # How to contribute --->
 
 To make it easier and more accessible for anyone to play around with the DRM4G, we have decided to host our source code on **[GitHub]**.
 
