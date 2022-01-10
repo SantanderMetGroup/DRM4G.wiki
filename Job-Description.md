@@ -106,7 +106,38 @@ REQUIREMENTS = ARCH = "x86_64"                     # Only host x86_64 architectu
 REQUIREMENTS = ARCH = "x86_64" & HOSTNAME = "*.es" # Only hosts ending in ".es" and have x86_64 architecture
 ```
 
-## Environment Expressions
+## Job Environment Expressions
+
+Job environment variables can be easily set with the `ENVIRONMENT` parameter of the Job Template. These environment variables are parsed, so you can use and substitute the DRM4G variables.
+
+**Note:**
+The variables defined in the ENVIRONMENT are sourced in a bash shell. In this way you can take advantage of the bash substitution capabilities and built-in functions. For example:
+```
+ENVIRONMENT = VAR = "`expr ${JOB_ID} + 3`" # will set VAR to JOB_ID + 3 
+```
+In addition to those variables set in the `ENVIRONMENT` parameter, DRM4G set the following variables, that can be used by your applications:
+```
+GW_RESTARTED
+GW_EXECUTABLE
+GW_HOSTNAME
+GW_ARCH
+GW_CPU_MHZ
+GW_MEM_MB
+GW_RESTART_FILES
+GW_CPULOAD_THRESHOLD
+GW_ARGUMENTS
+GW_TASK_ID
+GW_CPU_MODEL
+GW_ARRAY_ID
+GW_TOTAL_TASKS
+GW_JOB_ID
+GW_OUTPUT_FILES
+GW_INPUT_FILES
+GW_OS_NAME
+GW_USER
+GW_DISK_MB
+GW_OS_VERSION
+```
 
 ### Syntax 
 
@@ -116,9 +147,9 @@ The syntax of the environment expressions is  specified in a comma-separated, so
 stmt::= VARIABLE = VALUE, VARIABLE = VALUE, ...
 ```
 
-### Variables
+### LRMS Variables
 
-The variables defined in the ENVIRONMENT are:
+The following variables defined in the ENVIRONMENT are translated to LRMS Job specification:
 
 * `PPN`: Specify the number of processors per node requested for the job.
 * `CPUTIME`:Maximum amount of CPU time used by all processes in the job ('''HH:MM:SS''').
