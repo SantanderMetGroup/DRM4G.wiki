@@ -1,4 +1,4 @@
-# Resource Configuration
+<!--- # Resource Configuration --->
 
 The configuration file `resources.conf` is used to describe computing resources. When you start WRF4G, resources.conf file is copied under `~/.wrf4g/etc` directory if it does not exist. The file can be edit directly or by executing `wrf4g resource edit` command.
 
