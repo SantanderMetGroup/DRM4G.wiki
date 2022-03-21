@@ -2,6 +2,8 @@
 
 The configuration file `resources.conf` is used to describe computing resources. When you start WRF4G, resources.conf file is copied under `~/.wrf4g/etc` directory if it does not exist. The file can be edit directly or by executing `wrf4g resource edit` command.
 
+WRF4G relies on [DRM4G] to manage computing resources. Further information about how to configure computing resources can be found in the [DRM4G Documentation][DRM4G]
+
 ## Configuration format
 
 The configuration resource file consists of sections, each led by a [section] header, followed by `key = value` entries. Lines beginning with `#` are ignored. Allowing sections are `[DEFAULT]` and `[resource_name]`.
@@ -90,3 +92,4 @@ max_jobs_in_queue = 40
 ```
 
 [RES]: http://www.bsc.es/marenostrum-support-services/res
+[DRM4G]: https://github.com/SantanderMetGroup/DRM4G/wiki
