@@ -1,6 +1,6 @@
 <!--- # DRM4G --->
 
-**DRM4G** is an open platform, based on [GridWay], to define, submit, and manage computational jobs. DRM4G is a Python (**3.5+**) implementation that provides a single point of control for computing resources without installing any intermediate middlewares. As a result, a user is able to run the same job on laptops, desktops, workstations, clusters, supercomputers, and any grid.  
+**DRM4G** is an open platform, based on [GridWayWeb], to define, submit, and manage computational jobs. DRM4G is a Python (**3.5+**) implementation that provides a single point of control for computing resources without installing any intermediate middlewares. As a result, a user is able to run the same job on laptops, desktops, workstations, clusters, supercomputers, and any grid.  
 
 ## Why DRM4G?
 
@@ -47,5 +47,5 @@ To make it easier and more accessible for anyone to play around with the DRM4G w
 
 
 
-[GridWay]: http://www.gridway.org/doku.php?id=start
+[GridWayWeb]: http://www.gridway.org/doku.php?id=start
 [Video]: https://www.youtube.com/watch?v=sgc7oq9jo1o 
