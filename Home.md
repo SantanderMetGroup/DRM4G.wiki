@@ -40,7 +40,7 @@ The best way to understand how DRM4G works is following the [quickstart guide](J
 * [DRM4G Python API](PythonAPI)
 * [FAQ and common mistakes](FAQ-and-Common-Errors)
 * [Video from presentation given by C. Blanco at HPCKP'15][Video]
-* [Job life-cycle and job templates in GridWay][Gridway]
+* [Job life-cycle and job templates in GridWay](Gridway)
 
 ## Contributing
 To make it easier and more accessible for anyone to play around with the DRM4G we have documented [how to contribute](Contributing) to this project.
